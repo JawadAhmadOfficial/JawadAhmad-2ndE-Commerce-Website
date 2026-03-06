@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SwiftShop | Premium Shopping Experience</title>
+
+    <!-- Fonts & Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Scripts linking  -->
+    <script src="product.js"></script>
+    <script src="script.js"></script>
+  </head>
+  <body>
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+      <div class="container">
+        <div class="top-bar-content">
+          <span><i class="fas fa-truck"></i> Free Shipping $50+</span>
+          <span><i class="fas fa-phone"></i> +92 3129117567</span>
+          <span><i class="fas fa-tag"></i> 30% Off Today Only!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-wrapper">
+          <div class="logo">
+            <i class="fas fa-bag-shopping"></i>
+            <span>Swift<span class="text-primary">Shop</span></span>
+          </div>
+
+          <div class="nav-menu">
+            <a href="#hero-section" class="nav-link active">Home</a>
+            <a href="#products-section" class="nav-link">Shop</a>
+            <a href="#features-section" class="nav-link">Deals</a>
+            <a href="#about-section" class="nav-link">About</a>
+            <a href="#location" class="nav-link">Location</a>
+          </div>
+
+          <div class="nav-actions">
+            <div class="search-box">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search products..."
+              />
+              <i class="fas fa-search"></i>
+            </div>
+
+            <div class="action-icons">
+              <div class="icon-btn" onclick="toggleWishlist()">
+                <i class="far fa-heart"></i>
+                <span class="badge" id="wishlistCount">0</span>
+              </div>
+              <div class="icon-btn" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="badge" id="cartCount">0</span>
+              </div>
+            </div>
+          </div>
+
+          <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Slider - Images easily changeable here -->
+    <section id="hero-section" class="hero">
+      <div class="slider">
+        <div class="slide active">
+          <img
+            src="../Task_E-Commerce -Website/Images/H3.jpg"
+            alt="Summer Sale"
+            class="slide-img"
+          />
+          <div class="slide-content">
+            <h1>Summer Sale 2026</h1>
+            <p>Up to 50% off on selected items</p>
+            <button class="btn btn-primary">Shop Now</button>
+          </div>
+        </div>
+        <div class="slide">
+          <img
+            src="../Task_E-Commerce -Website/Images/Elecro-hero.webp"
+            alt="Electronics Deals"
+            class="slide-img"
+          />
+          <div class="slide-content">
+            <h1>Electronics Deals</h1>
+            <p>Latest gadgets at best prices</p>
+            <button class="btn btn-primary">Shop Now</button>
+          </div>
+        </div>
+        <div class="slide">
+          <img
+            src="../Task_E-Commerce -Website/Images/Fasion-hero.jpg"
+            alt="Fashion Collection"
+            class="slide-img"
+          />
+          <div class="slide-content">
+            <h1>Fashion Collection</h1>
+            <p>Trendy styles for everyone</p>
+            <button class="btn btn-primary">Shop Now</button>
+          </div>
+        </div>
+
+        <button class="slider-btn prev" onclick="changeSlide(-1)">❮</button>
+        <button class="slider-btn next" onclick="changeSlide(1)">❯</button>
+
+        <div class="slider-dots">
+          <span class="dot active" onclick="goToSlide(0)"></span>
+          <span class="dot" onclick="goToSlide(1)"></span>
+          <span class="dot" onclick="goToSlide(2)"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about-section" class="about-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Who We Are</span>
+          <h2 class="section-title">
+            About <span class="text-primary">SwiftShop</span>
+          </h2>
+          <p class="section-description">
+            Your premier destination for quality products since 2020
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-image">
+            <img
+              src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=600"
+              alt="About UrbanCart"
+            />
+            <div class="experience-badge">
+              <span class="years">02+</span>
+              <span class="text">Years of Excellence</span>
+            </div>
+          </div>
+          <div class="about-content">
+            <h3>We Provide The Best Shopping Experience</h3>
+            <p>
+              SwiftShop was founded with a simple mission: to provide
+              high-quality products at affordable prices while delivering
+              exceptional customer service. We believe that shopping should be
+              enjoyable, convenient, and trustworthy.
+            </p>
+
+            <div class="about-stats">
+              <div class="stat-item">
+                <i class="fas fa-users"></i>
+                <div>
+                  <span class="stat-number">05K+</span>
+                  <span class="stat-label">Happy Customers</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <i class="fas fa-box"></i>
+                <div>
+                  <span class="stat-number">05K+</span>
+                  <span class="stat-label">Products Sold</span>
+                </div>
+              </div>
+              <div class="stat-item">
+                <i class="fas fa-trophy"></i>
+                <div>
+                  <span class="stat-number">10K+</span>
+                  <span class="stat-label">Awards Won</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-features">
+              <div class="about-feature">
+                <i class="fas fa-check-circle"></i>
+                <span>100% Authentic Products</span>
+              </div>
+              <div class="about-feature">
+                <i class="fas fa-check-circle"></i>
+                <span>Secure Payment Gateway</span>
+              </div>
+              <div class="about-feature">
+                <i class="fas fa-check-circle"></i>
+                <span>Fast Worldwide Shipping</span>
+              </div>
+              <div class="about-feature">
+                <i class="fas fa-check-circle"></i>
+                <span>24/7 Customer Support</span>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="scrollToProducts()">
+              Shop Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features-section" class="features">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">
+            Our Key <span class="text-primary">Feature</span>
+          </h2>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <i class="fas fa-truck"></i>
+            <h4>Free Shipping</h4>
+            <p>On orders over $50</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-undo"></i>
+            <h4>30-Day Returns</h4>
+            <p>Money back guarantee</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-lock"></i>
+            <h4>Secure Payment</h4>
+            <p>100% secure checkout</p>
+          </div>
+          <div class="feature-card">
+            <i class="fas fa-headset"></i>
+            <h4>24/7 Support</h4>
+            <p>Dedicated customer service</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="products-section" class="main">
+      <div class="container">
+        <div class="main-grid">
+          <!-- Sidebar Filters -->
+          <aside class="sidebar">
+            <div class="sidebar-header">
+              <h3><i class="fas fa-filter"></i> Filters</h3>
+              <button class="clear-btn" onclick="clearFilters()">
+                Clear All
+              </button>
+            </div>
+
+            <div class="filter-group">
+              <h4>Categories</h4>
+              <div class="category-list">
+                <label class="category-item active">
+                  <input
+                    type="radio"
+                    name="category"
+                    value="all"
+                    checked
+                    onchange="filterProducts()"
+                  />
+                  <span>All Products</span>
+                  <span class="count" id="allCount">0</span>
+                </label>
+                <label class="category-item">
+                  <input
+                    type="radio"
+                    name="category"
+                    value="electronics"
+                    onchange="filterProducts()"
+                  />
+                  <span>Electronics</span>
+                  <span class="count" id="electronicsCount">0</span>
+                </label>
+                <label class="category-item">
+                  <input
+                    type="radio"
+                    name="category"
+                    value="clothing"
+                    onchange="filterProducts()"
+                  />
+                  <span>Clothing</span>
+                  <span class="count" id="clothingCount">0</span>
+                </label>
+                <label class="category-item">
+                  <input
+                    type="radio"
+                    name="category"
+                    value="home"
+                    onchange="filterProducts()"
+                  />
+                  <span>Home & Living</span>
+                  <span class="count" id="homeCount">0</span>
+                </label>
+                <label class="category-item">
+                  <input
+                    type="radio"
+                    name="category"
+                    value="sports"
+                    onchange="filterProducts()"
+                  />
+                  <span>Sports</span>
+                  <span class="count" id="sportsCount">0</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h4>Price Range</h4>
+              <div class="price-range">
+                <div class="price-inputs">
+                  <input
+                    type="number"
+                    id="minPrice"
+                    placeholder="Min"
+                    value="0"
+                    min="0"
+                  />
+                  <span>-</span>
+                  <input
+                    type="number"
+                    id="maxPrice"
+                    placeholder="Max"
+                    value="500"
+                    min="0"
+                  />
+                </div>
+                <input
+                  type="range"
+                  id="priceSlider"
+                  min="0"
+                  max="500"
+                  value="500"
+                />
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h4>Availability</h4>
+              <label class="checkbox-item">
+                <input
+                  type="checkbox"
+                  id="inStockOnly"
+                  onchange="filterProducts()"
+                />
+                <span>In Stock Only</span>
+              </label>
+            </div>
+          </aside>
+
+          <!-- Products Section -->
+          <div class="products-section">
+            <div class="products-header">
+              <span class="results" id="resultsCount">0 products found</span>
+              <select id="sortSelect" onchange="sortProducts(this.value)">
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Us Section -->
+      <section id="contact-section" class="contact-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle">Get In Touch</span>
+            <h2 class="section-title">
+              Contact <span class="text-primary">Us</span>
+            </h2>
+            <p class="section-description">
+              We'd love to hear from you. Send us a message and we'll respond as
+              soon as possible.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-info">
+              <div class="contact-info-card">
+                <h3><i class="fas fa-map-marker-alt"></i> Visit Us</h3>
+                <p>SMIT Peshawar Campus, University Road, Peshawar, Pakistan</p>
+              </div>
+
+              <div class="contact-info-card">
+                <h3><i class="fas fa-phone"></i> Call Us</h3>
+                <p>+92 312 9117567</p>
+                <p>+92 337 0424446</p>
+              </div>
+
+              <div class="contact-info-card">
+                <h3><i class="fas fa-envelope"></i> Email Us</h3>
+                <p>support@swiftshop.com</p>
+                <p>info@swiftshop.com</p>
+              </div>
+
+              <div class="contact-info-card">
+                <h3><i class="fas fa-clock"></i> Working Hours</h3>
+                <p>Monday - Friday: 8:00 AM - 11:00 PM</p>
+                <p>Saturday: 08:00 AM - 6:00 PM</p>
+                <p>Sunday: Closed</p>
+              </div>
+
+              <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+              </div>
+            </div>
+
+            <div class="contact-form-container">
+              <form
+                class="contact-form"
+                id="contactForm"
+                onsubmit="handleContactSubmit(event)"
+              >
+                <div class="form-group">
+                  <input
+                    type="text"
+                    id="name"
+                    placeholder="Your Full Name"
+                    required
+                  />
+                  <i class="fas fa-user"></i>
+                </div>
+
+                <div class="form-group">
+                  <input
+                    type="email"
+                    id="email"
+                    placeholder="Your Email Address"
+                    required
+                  />
+                  <i class="fas fa-envelope"></i>
+                </div>
+
+                <div class="form-group">
+                  <input
+                    type="text"
+                    id="subject"
+                    placeholder="Subject"
+                    required
+                  />
+                  <i class="fas fa-tag"></i>
+                </div>
+
+                <div class="form-group">
+                  <textarea
+                    id="message"
+                    rows="5"
+                    placeholder="Your Message"
+                    required
+                  ></textarea>
+                  <i class="fas fa-comment"></i>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                  <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Map Section - SMIT Peshawar Campus -->
+      <section id="location" class="map-section">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d843.5036759293379!2d71.4889139!3d33.9952773!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38d9173963c0c2b7%3A0x9b29198791578d06!2sSMIT%20Peshawar%20Campus!5e0!3m2!1sen!2s!4v1700000000000!5m2!1sen!2s"
+          width="100%"
+          height="400"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <div class="footer-logo">
+              <i class="fas fa-bag-shopping"></i>
+              <span>Swift<span class="text-primary">Shop</span></span>
+            </div>
+            <p>
+              Your premier destination for quality products at amazing prices.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Shipping Info</a></li>
+              <li><a href="#">Returns Policy</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Categories</h4>
+            <ul>
+              <li><a href="#">Electronics</a></li>
+              <li><a href="#">Clothing</a></li>
+              <li><a href="#">Home & Living</a></li>
+              <li><a href="#">Sports</a></li>
+              <li><a href="#">Accessories</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Contact Info</h4>
+            <ul class="contact-info">
+              <li>
+                <i class="fas fa-map-marker-alt"></i> SMIT Peshawar Campus,
+                University Road, Peshawar, Pakistan
+              </li>
+              <li><i class="fas fa-phone"></i> +92 337 0424446</li>
+              <li><i class="fas fa-envelope"></i> support@swiftshop.com</li>
+            </ul>
+            <div class="payment-methods">
+              <i class="fab fa-cc-visa"></i>
+              <i class="fab fa-cc-mastercard"></i>
+              <i class="fab fa-cc-amex"></i>
+              <i class="fab fa-cc-paypal"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 SwiftShopCart. All rights reserved. Designed with
+            <i class="fas fa-heart" style="color: #ef4444"></i> for premium
+            experience
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+      <div class="cart-header">
+        <h3>Shopping Cart (<span id="cartItemCount">0</span>)</h3>
+        <button class="close-btn" onclick="toggleCart()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-footer">
+        <div class="cart-total">
+          <span>Total:</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="checkout()">
+          Checkout
+        </button>
+        <button class="btn btn-outline btn-block" onclick="toggleCart()">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+
+    <!-- Wishlist Sidebar -->
+    <div class="wishlist-sidebar" id="wishlistSidebar">
+      <div class="wishlist-header">
+        <h3>Wishlist (<span id="wishlistItemCount">0</span>)</h3>
+        <button class="close-btn" onclick="toggleWishlist()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="wishlist-items" id="wishlistItems"></div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+  </body>
+</html>
